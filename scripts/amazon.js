@@ -1,5 +1,6 @@
 import{cart,addToCart} from '../data/cart.js';
 import { products } from '../data/products.js';
+import { formatCurrency } from './utils/money.js';
 
 let productsHTML = '';
 
@@ -50,7 +51,7 @@ products.forEach((product) => {
             Added
           </div>
 
-          <button  class="add-to-cart-button button-primary js-add-to-cart data-product-id=${product.id}">
+          <button  class="add-to-cart-button button-primary js-add-to-cart" data-product-id=${product.id}>
             Add to Cart
           </button>
         </div>`;
@@ -83,7 +84,6 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
  
 
 
-  // Get the specific "Added" message for the clicked button's product card
   const addedMessage = button.parentElement.querySelector('.added-to-cart');
 
   addedMessage.style.opacity = 1;
