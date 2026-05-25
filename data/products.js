@@ -155,8 +155,8 @@ const products = [
     image: "images/products/women-chiffon-beachwear-coverup-black.jpg",
     name: "Women's Chiffon Beachwear Cover Up - Black",
     rating: {
-      stars: 4.5,
-      count: 235
+      stars: 5,
+      count: 890
     },
     priceCents: 2070,
     keywords: [

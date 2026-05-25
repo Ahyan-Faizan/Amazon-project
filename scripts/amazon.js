@@ -1,5 +1,7 @@
 
 
+import{cart} from '../data/cart.js';
+
 let productsHTML = '';
 
 
@@ -44,18 +46,23 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart">
             <img src="images/icons/checkmark.png">
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary js-add-to-cart data-product-id=${product.id}">
+          <button  class="add-to-cart-button button-primary js-add-to-cart data-product-id=${product.id}" onclick="">
             Add to Cart
           </button>
         </div>`;
 
   
 });
+
+
+function showUp () {
+  document.querySelector('js-add-to-')
+}
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
@@ -86,6 +93,17 @@ document.querySelectorAll('.js-add-to-cart').forEach((button) => {
   });
 
   document.querySelector('.js-cart-quantity').innerHTML = cartQuantity;
+
+
+
+  // Get the specific "Added" message for the clicked button's product card
+  const addedMessage = button.parentElement.querySelector('.added-to-cart');
+
+  addedMessage.style.opacity = 1;
+
+  setTimeout(() => {
+    addedMessage.style.opacity = 0;
+  }, 1800);
 
 
 
